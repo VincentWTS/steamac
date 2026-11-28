@@ -65,6 +65,7 @@ final class WindowController: NSObject, NSWindowDelegate {
     /// not re-expand it (a click / key collapse is undone when one starts).
     private var collapseIsSticky = false
 
+    private let controlArrows = ControlArrowCapture()
     private var pressedKeys = Set<UInt16>()
     private var tabletButtons = Set<UInt16>()
     private var mouseButtons = Set<UInt16>()
@@ -127,6 +128,14 @@ final class WindowController: NSObject, NSWindowDelegate {
         window.title = title
         window.contentView = view
         window.delegate = self
+        controlArrows.isFocused = { [weak self] in
+            guard let self else { return false }
+            return NSApp.isActive && self.window.isKeyWindow && self.window.attachedSheet == nil
+                && NSApp.modalWindow == nil && self.inputs != nil
+        }
+        controlArrows.deliver = { [weak self] event in self?.processKey(event) ?? false }
+        controlArrows.releaseKeys = { [weak self] in self?.releaseAll() }
+
         window.collectionBehavior = [.fullScreenPrimary, .managed]
         window.acceptsMouseMovedEvents = true
         window.isReleasedWhenClosed = false
@@ -634,8 +643,8 @@ final class WindowController: NSObject, NSWindowDelegate {
         return false
     }
 
-    func windowDidResignKey(_ notification: Notification) { releaseAll() }
-    func windowDidBecomeKey(_ notification: Notification) { refreshHostCursor() }
+    func windowDidResignKey(_ notification: Notification) { controlArrows.reset(); releaseAll() }
+    func windowDidBecomeKey(_ notification: Notification) { controlArrows.start(); refreshHostCursor() }
     func windowDidMiniaturize(_ notification: Notification) { releaseAll() }
 
     // MARK: keyboard
