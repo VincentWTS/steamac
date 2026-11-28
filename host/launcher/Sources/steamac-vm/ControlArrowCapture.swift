@@ -14,6 +14,8 @@ final class ControlArrowCapture {
     private var observers: [NSObjectProtocol] = []
     private var reportedPermission = false
     private var diagnosticCount = 0
+    private var receivedAnyEvent = false
+    private var diagnosticTimer: Timer?
 
     init() {
         let center = NotificationCenter.default
@@ -49,7 +51,27 @@ final class ControlArrowCapture {
         source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
         CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
         CGEvent.tapEnable(tap: tap, enable: true)
-        NSLog("Control-arrow HID capture ready (focused VM window only)")
+        reportStatus()
+        diagnosticTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: false) { [weak self] _ in
+            self?.reportStatus()
+        }
+    }
+
+    private func reportStatus() {
+        guard let tap else { return }
+        var count: UInt32 = 0
+        let status = CGGetEventTapList(0, nil, &count)
+        NSLog("Control-arrow status: trusted=%d enabled=%d mainThread=%d sourceValid=%d receivedAny=%d listStatus=%d count=%u",
+              AXIsProcessTrusted() ? 1 : 0, CGEvent.tapIsEnabled(tap: tap) ? 1 : 0,
+              Thread.isMainThread ? 1 : 0, source.map { CFRunLoopSourceIsValid($0) ? 1 : 0 } ?? 0,
+              receivedAnyEvent ? 1 : 0, status.rawValue, count)
+        guard status == .success, count > 0 else { return }
+        var entries = [CGEventTapInformation](repeating: CGEventTapInformation(), count: Int(count))
+        guard CGGetEventTapList(count, &entries, &count) == .success else { return }
+        for entry in entries.prefix(Int(count)) where entry.tappingProcess == getpid() {
+            NSLog("Control-arrow registration: location=%u enabled=%d mask=%llu", entry.tapPoint.rawValue,
+                  entry.enabled ? 1 : 0, entry.eventsOfInterest)
+        }
     }
 
     func reset() {
@@ -64,14 +86,18 @@ final class ControlArrowCapture {
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
             return Unmanaged.passUnretained(event)
         }
+        if !receivedAnyEvent {
+            receivedAnyEvent = true
+            NSLog("Control-arrow capture: first callback received (no key content recorded)")
+        }
         let key = event.getIntegerValueField(.keyboardEventKeycode)
         let focused = isFocused()
         // Bounded diagnostics for this shortcut only, never general keyboard input.
         let diagnose = type == .keyDown && (123...126).contains(key)
-            && event.flags.contains(.maskControl) && diagnosticCount < 12
+            && diagnosticCount < 12
         if diagnose {
             diagnosticCount += 1
-            NSLog("Control-arrow capture: shortcut received, focused=%d menuDepth=%d", focused ? 1 : 0, menuDepth)
+            NSLog("Control-arrow capture: arrow received, control=%d focused=%d menuDepth=%d", event.flags.contains(.maskControl) ? 1 : 0, focused ? 1 : 0, menuDepth)
         }
         guard focused, menuDepth == 0 else {
             reset()
@@ -100,6 +126,7 @@ final class ControlArrowCapture {
     }
 
     deinit {
+        diagnosticTimer?.invalidate()
         observers.forEach(NotificationCenter.default.removeObserver)
         if let tap { CGEvent.tapEnable(tap: tap, enable: false); CFMachPortInvalidate(tap) }
         if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }

@@ -13,8 +13,10 @@ Grant the custom launcher Accessibility permission in System Settings → Privac
 & Security → Accessibility. Without permission, capture remains unavailable and
 system shortcuts remain unchanged. After granting permission, refocus the VM or
 restart FX. A locally re-signed build may require a new permission grant.
-The tap logs only the first twelve Control-arrow attempts (focus/menu eligibility
+The tap logs only the first twelve arrow attempts (Control state, focus/menu eligibility,
 and whether delivery succeeded), with no general keyboard input recorded.
+Startup diagnostics report the actual tap registration, enabled state, and whether
+any callback has arrived, without recording general key contents.
 HID placement is intended to filter physical input before system shortcut handling;
 this must be verified with a physical keyboard, not application-directed test events. Focus loss, menus, and tap timeouts release
 captured keys. Its run-loop source and event tap are disposed with their owner.
