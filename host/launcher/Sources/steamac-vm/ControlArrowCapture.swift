@@ -13,6 +13,7 @@ final class ControlArrowCapture {
     private var menuDepth = 0
     private var observers: [NSObjectProtocol] = []
     private var reportedPermission = false
+    private var diagnosticCount = 0
 
     init() {
         let center = NotificationCenter.default
@@ -36,7 +37,7 @@ final class ControlArrowCapture {
         }
         let mask = (CGEventMask(1) << CGEventType.keyDown.rawValue) | (CGEventMask(1) << CGEventType.keyUp.rawValue)
             | (CGEventMask(1) << CGEventType.flagsChanged.rawValue)
-        guard let tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap,
+        guard let tap = CGEvent.tapCreate(tap: .cghidEventTap, place: .headInsertEventTap,
             options: .defaultTap, eventsOfInterest: mask, callback: { _, type, event, context in
                 guard let context else { return Unmanaged.passUnretained(event) }
                 return Unmanaged<ControlArrowCapture>.fromOpaque(context).takeUnretainedValue().handle(type, event)
@@ -48,7 +49,7 @@ final class ControlArrowCapture {
         source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
         CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
         CGEvent.tapEnable(tap: tap, enable: true)
-        NSLog("Control-arrow capture ready (focused VM window only)")
+        NSLog("Control-arrow HID capture ready (focused VM window only)")
     }
 
     func reset() {
@@ -58,15 +59,24 @@ final class ControlArrowCapture {
 
     private func handle(_ type: CGEventType, _ event: CGEvent) -> Unmanaged<CGEvent>? {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            NSLog("Control-arrow capture: tap disabled (%u), reenabling", type.rawValue)
             reset()
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
             return Unmanaged.passUnretained(event)
         }
-        guard isFocused(), menuDepth == 0 else {
+        let key = event.getIntegerValueField(.keyboardEventKeycode)
+        let focused = isFocused()
+        // Bounded diagnostics for this shortcut only, never general keyboard input.
+        let diagnose = type == .keyDown && (123...126).contains(key)
+            && event.flags.contains(.maskControl) && diagnosticCount < 12
+        if diagnose {
+            diagnosticCount += 1
+            NSLog("Control-arrow capture: shortcut received, focused=%d menuDepth=%d", focused ? 1 : 0, menuDepth)
+        }
+        guard focused, menuDepth == 0 else {
             reset()
             return Unmanaged.passUnretained(event)
         }
-        let key = event.getIntegerValueField(.keyboardEventKeycode)
         // Deliver Control state on the same run loop path as captured arrows, so a queued
         // AppKit flagsChanged cannot arrive after the arrow. Never forward these twice.
         if type == .flagsChanged && (key == 59 || key == 62) {
@@ -83,6 +93,7 @@ final class ControlArrowCapture {
         guard let native = NSEvent(cgEvent: event), deliver(native) else {
             return Unmanaged.passUnretained(event)
         }
+        if diagnose { NSLog("Control-arrow capture: delivered to guest and suppressed") }
         if type == .keyDown { held.insert(key) }
         if type == .keyUp { held.remove(key) }
         return nil
