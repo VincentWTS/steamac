@@ -9,17 +9,20 @@ menu. Other apps retain macOS shortcuts. Control with Command, Option, or Shift
 is not captured, except to finish an already-captured arrow press. Control
 modifier events use the same path to preserve delivery order.
 
-Grant the custom launcher Accessibility permission in System Settings → Privacy
-& Security → Accessibility. Without permission, capture remains unavailable and
-system shortcuts remain unchanged. After granting permission, refocus the VM or
-restart FX. A locally re-signed build may require a new permission grant.
-The tap logs only the first twelve arrow attempts (Control state, focus/menu eligibility,
-and whether delivery succeeded), with no general keyboard input recorded.
-Startup diagnostics report the actual tap registration, enabled state, and whether
-any callback has arrived, without recording general key contents.
-HID placement is intended to filter physical input before system shortcut handling;
-this must be verified with a physical keyboard, not application-directed test events. Focus loss, menus, and tap timeouts release
-captured keys. Its run-loop source and event tap are disposed with their owner.
+Grant the custom launcher both Accessibility and Input Monitoring permission in
+System Settings → Privacy & Security. Without both permissions, capture remains
+unavailable and system shortcuts remain unchanged. Restart FX after granting them.
+A locally re-signed build may require removing and re-adding FX in both lists.
+
+The non-diagnostic build does not log individual key events or enumerate system
+event taps. It retains only startup and failure messages. Focus loss, menus, and
+tap timeouts release captured keys. Its run-loop source and event tap are disposed
+with their owner.
+
+Physical keyboard testing confirmed that refreshing Input Monitoring restored the
+missing key-down/key-up events and that Ctrl-arrow worked in the guest without
+switching macOS Spaces. Application-directed synthetic events are not sufficient
+to verify this behavior.
 
 ## Tests
 
