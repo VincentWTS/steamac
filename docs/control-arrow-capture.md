@@ -1,6 +1,8 @@
 # Focused Control-arrow capture
 
-This patch is based on v1.9.15. It routes Control + Left/Right/Up/Down to the VM
+This patch is based on v1.9.16, merged into `fix/focused-control-arrows` while
+retaining the non-diagnostic keyboard fix originally tested on v1.9.15.
+It routes Control + Left/Right/Up/Down to the VM
 without changing macOS Spaces, Mission Control, or App Exposé shortcut settings.
 
 An active Core Graphics HID event tap captures the keys only when the VM is
@@ -19,7 +21,7 @@ event taps. It retains only startup and failure messages. Focus loss, menus, and
 tap timeouts release captured keys. Its run-loop source and event tap are disposed
 with their owner.
 
-Physical keyboard testing confirmed that refreshing Input Monitoring restored the
+Physical keyboard testing on v1.9.15 confirmed that refreshing Input Monitoring restored the
 missing key-down/key-up events and that Ctrl-arrow worked in the guest without
 switching macOS Spaces. Application-directed synthetic events are not sufficient
 to verify this behavior.
@@ -41,4 +43,8 @@ After building and granting permission, a real-machine check is required:
 5. Check native menus, sheets, and FX settings retain normal keyboard behavior.
 
 Use the normal launcher build process. Back up the original app before installing
-a custom build. Official app updates can replace this patch.
+a custom build. For v1.9.16, use its matching native dependencies, including
+libkrun 1.19.8; do not package the launcher with the older v1.9.15 libraries.
+The v1.9.16 merge preserves the upstream mouse-motion coalescing changes alongside
+the keyboard capture. Repeat the real-machine checks above after installing it.
+Official app updates can replace this patch.

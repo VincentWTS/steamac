@@ -34,8 +34,9 @@ final class VM {
     /// Boot EDID; its mm-per-pixel is reused for every resize (constant DPI).
     let edid: EdidSize.Result
     private var displaySize: (Int, Int, Int, Int)   // px w, h, mm w, h
-    /// Largest guest display side libkrun's EDID detailed timing can describe.
-    static let maxDisplaySide = 4095
+    /// Largest guest display side: Linux virtio-gpu's mode limit. libkrun advertises sides
+    /// above 4095 (the EDID detailed timing limit) with a DisplayID extension.
+    static let maxDisplaySide = 8192
 
     /// A macOS guest can expose a paravirtual Metal GPU but no usable nested Hypervisor API
     /// (STEAMAC-15: IpaGetMaximum failed before the first guest instruction).
@@ -155,7 +156,7 @@ final class VM {
         setenv("VKR_GPU_BUDGET_MIB", String(o.gpuBudgetMiB), 1)
         OverlayView.vulkanDriver = o.vulkanDriver
         log("gpu: Venus → \(o.vulkanDriver.name), \(o.gpuBudgetMiB) MiB advertised memory budget")
-        // Experimental wmtr context type (libkrun 0018): libkrun reads these when it builds the GPU.
+        // Experimental wmtr context type (libkrun 0013): libkrun reads these when it builds the GPU.
         // The setting (or --wmtr-lib / --no-wmtr) decides, not an inherited environment.
         if let lib = o.wmtrLibrary {
             setenv("STEAMAC_WMTR", "1", 1)
@@ -241,8 +242,8 @@ final class VM {
         t.start()
     }
 
-    /// Ask the guest to switch its display to `width`x`height` px at the boot DPI (any thread;
-    /// libkrun regenerates the EDID and sends a display-change notification). No-op if unchanged.
+    /// Ask the guest to switch to `width`x`height` px at the boot DPI, up to the EDID physical
+    /// size limit (any thread; libkrun regenerates the EDID and notifies the guest).
     func resizeDisplay(width: Int, height: Int) {
         let (wmm, hmm) = edid.millimetres(width, height)
         guard (width, height, wmm, hmm) != displaySize else { return }
@@ -252,10 +253,10 @@ final class VM {
             return
         }
         displaySize = (width, height, wmm, hmm)
-        log("display: resized to \(width)x\(height) px (\(wmm)×\(hmm) mm, same DPI)")
+        log("display: resized to \(width)x\(height) px (\(wmm)×\(hmm) mm)")
     }
 
-    /// Press the guest power key (gpio-keys, KEY_RESTART in libkrun 1.19.6's FDT; systemd-logind
+    /// Press the guest power key (gpio-keys, KEY_RESTART in libkrun 1.19.8's FDT; systemd-logind
     /// shuts down and libkrun exits on PSCI SYSTEM_OFF/RESET). Returns false if unavailable.
     @discardableResult
     func requestShutdown() -> Bool {

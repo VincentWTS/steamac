@@ -141,6 +141,9 @@ struct Options {
     var createDisk: String?
     /// --grow-disk PATH --home-gib N (no VM): enlarge an existing disk, never shrink.
     var growDisk: String?
+    /// --shrink-disk PATH --home-gib N (no VM): shrink home capacity (FS must already fit, or
+    /// use Settings Shrink Disk… for the initramfs pass).
+    var shrinkDisk: String?
     var createBranch: String?
     var createHomeGiB = DiskLayout.defaultHomeGiB
     var createPassword: String?
@@ -216,7 +219,7 @@ struct Options {
       --display WxH        initial window size in points (default 1280x800); the guest display follows
                            the window: content size in points = guest pixels, x the screen's backing
                            scale with Settings > Display > Retina resolution (even, min 800x500, max
-                           4094), applied when a resize / fullscreen switch ends
+                           8192), applied when a resize / fullscreen switch ends
       --refresh HZ         EDID refresh rate (default 60)
       --dpi N              EDID pixel density instead of the default physical size (below)
       --display-mm WxH     EDID physical size in millimetres at the initial size (overrides --dpi)
@@ -297,6 +300,9 @@ struct Options {
                            SteamOS Disk window or an earlier --accept-eula), remembered afterwards
       --grow-disk PATH     grow an existing disk's home capacity to --home-gib N (grow only).
                            SteamOS must be stopped; partition and filesystem grow on its next boot.
+      --shrink-disk PATH   shrink home capacity to --home-gib N (VM stopped). Refuses when used
+                           data would not fit. Only rewrites GPT/truncates when ext4 is clean and
+                           fits; use Shrink Disk… in Settings for the one-shot e2fsck/resize boot.
 
     SSH: --ssh-password DISK prints user, generated password and state (pending / applied) of DISK
     (the password Settings > Advanced shows; it exists once SSH was enabled for that disk).
@@ -480,6 +486,7 @@ struct Options {
             case "--reference-disk": o.referenceDisk = try value(a)
             case "--create-disk": o.createDisk = try value(a)
             case "--grow-disk": o.growDisk = try value(a)
+            case "--shrink-disk": o.shrinkDisk = try value(a)
             case "--branch":
                 let v = try value(a)
                 guard DiskCreator.branches.contains(v) else { throw OptionError("--branch: stable or rc") }
@@ -519,7 +526,7 @@ struct Options {
     var isSelftest: Bool {
         selftestDisplay || selftestOverlay || selftestStall || selftestPill || selftestSettings || selftestProvision || selftestRemotePlay
             || selftestMetalCache || selftestPointer || selftestGameLayers || selftestStream || createDisk != nil || growDisk != nil
-            || showSSHPassword != nil
+            || shrinkDisk != nil || showSSHPassword != nil
     }
 
     /// Command line + saved settings (+ app bundle resources): what this boot runs with, and which
@@ -541,8 +548,12 @@ struct Options {
         }
         if !o.isSelftest {
             AppBundle.fill(&o, settings: settings, overrides: &overrides)
-            Provision.attachPending(&o)
-            Provision.attachConfig(&o)
+            if Supervisor.isShrinkBoot {
+                try DiskShrinker.attachPending(&o)
+            } else {
+                Provision.attachPending(&o)
+                Provision.attachConfig(&o)
+            }
             let words = o.cmdline.split(separator: " ")
             func add(_ key: String, _ value: @autoclosure () -> String?) {
                 guard !words.contains(where: { $0.hasPrefix(key + "=") }), let v = value() else { return }

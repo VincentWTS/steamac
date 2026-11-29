@@ -1,7 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {},
+    "" : {
+
+    },
     "\"Still working\" card over the picture after 2 s without GPU work from SteamOS (loading, shader compiles)." : {
       "localizations" : {
         "ru" : {
@@ -402,6 +404,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@：%2$@；SteamOS 不会获得 wmtr 通道。"
+          }
+        }
+      }
+    },
+    "%@: home is not an ext4 filesystem" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: раздел home не содержит файловую систему ext4"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：home 不是 ext4 文件系统"
           }
         }
       }
@@ -991,6 +1009,22 @@
         }
       }
     },
+    "Attach the SteamOS image as the first disk to run the shrink boot." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите образ SteamOS первым диском, чтобы запустить уменьшение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请将 SteamOS 映像作为第一块磁盘连接，然后启动磁盘缩小。"
+          }
+        }
+      }
+    },
     "Auto" : {
       "localizations" : {
         "ru" : {
@@ -1279,6 +1313,22 @@
         }
       }
     },
+    "Cannot create the VM's network socket %@: no space left on the Mac's startup disk. Free some space on the startup disk, then start FX Steam Launcher again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось создать сетевой сокет ВМ %@: на загрузочном диске Mac не осталось места. Освободите место на загрузочном диске и снова запустите FX Steam Launcher."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法创建虚拟机的网络套接字 %@：Mac 启动磁盘已没有剩余空间。请释放启动磁盘空间，然后重新启动 FX Steam Launcher。"
+          }
+        }
+      }
+    },
     "Cannot create the report folder: %@" : {
       "localizations" : {
         "ru" : {
@@ -1313,6 +1363,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法打开或锁定 SteamOS 磁盘 %@：权限不足。请在 Finder >“显示简介”中确认您对文件及其所在宗卷具有读写权限。在“系统设置”>“隐私与安全性”中允许 FX Steam Launcher 访问可移动宗卷（必要时授予完全磁盘访问权限），然后重试。您也可以将磁盘移到可写的本地文件夹，再在设置中重新选择。"
+          }
+        }
+      }
+    },
+    "Cannot read the SteamOS disk %@: its drive returned an input/output error. Check that the drive is connected (reconnect it if needed) and run First Aid on its volume in Disk Utility, then try again. Do not delete the disk image." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать диск SteamOS %@: накопитель сообщил об ошибке ввода-вывода. Проверьте, что накопитель подключён (при необходимости переподключите его), выполните «Первую помощь» для его тома в Дисковой утилите и повторите попытку. Не удаляйте образ диска."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 SteamOS 磁盘 %@：其所在驱动器报告了输入/输出错误。请检查驱动器是否已连接（必要时重新连接），并在“磁盘工具”中对其宗卷运行“急救”，然后重试。请勿删除磁盘映像。"
           }
         }
       }
@@ -2886,6 +2952,22 @@
         }
       }
     },
+    "Finishing disk shrink…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершение уменьшения диска…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在完成磁盘缩小…"
+          }
+        }
+      }
+    },
     "Finishing…" : {
       "localizations" : {
         "ru" : {
@@ -3187,6 +3269,22 @@
         }
       }
     },
+    "Games currently have %@ GiB of capacity. Enter a smaller home size in GiB (at least 8). Shrink refuses when the data already on /home would not fit. This rewrites the disk image; keep a backup if the games matter." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас для игр доступно %@ GiB. Введите меньший размер home в GiB (не меньше 8). Если данные в /home не поместятся, уменьшение откажет. Операция переписывает образ диска; если игры важны, сделайте резервную копию."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "游戏当前有 %@ GiB 容量。请输入更小的 home 大小（GiB，至少 8）。如果 /home 中已有数据放不下，缩小会被拒绝。此操作会重写磁盘映像；如果游戏重要，请先备份。"
+          }
+        }
+      }
+    },
     "Games currently have %@ GiB. Enter a larger home capacity in GiB (up to 4096). This never shrinks or deletes your disk. APFS / Mac OS Extended use space only as SteamOS writes; exFAT takes the full added size immediately and needs that much free space." : {
       "localizations" : {
         "ru" : {
@@ -3247,6 +3345,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "生成密码"
+          }
+        }
+      }
+    },
+    "Get Recommendation" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получить рекомендацию"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "获取推荐"
           }
         }
       }
@@ -3458,6 +3572,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐藏"
+          }
+        }
+      }
+    },
+    "Home capacity is now %lld GiB." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ёмкость home теперь %lld GiB."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "home 容量现为 %lld GiB。"
+          }
+        }
+      }
+    },
+    "Home is not clean or no longer fits the shrink target. The partition table and image size were not changed on this attempt." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файловая система home требует проверки или больше не помещается в выбранный размер. В этой попытке таблица разделов и размер образа не изменялись."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "home 文件系统需要检查，或已经超出缩小目标。本次尝试未更改分区表或映像大小。"
           }
         }
       }
@@ -3698,6 +3844,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存在 %@。请稍后重试，或通过电子邮件将该文件夹发送给开发者。"
+          }
+        }
+      }
+    },
+    "Keep the launcher open. Quit, restart and updates are unavailable until the disk is ready." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не закрывайте лаунчер. Выход, перезапуск и обновления недоступны, пока диск не будет готов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请保持启动器开启。在磁盘就绪之前，无法退出、重启或更新。"
           }
         }
       }
@@ -5240,18 +5402,18 @@
         }
       }
     },
-    "Ratings are optional and shared with the statistics. A game with Share off is kept only on this Mac." : {
+    "Ratings are optional. Sessions and ratings are uploaded only for games with sharing enabled." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оценки необязательны и отправляются вместе со статистикой. Данные игры с выключенным «Делиться» остаются только на этом Mac."
+            "value" : "Оценки необязательны. Сеансы и оценки отправляются только для игр, которыми вы делитесь."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "评分是可选的，会随统计一起共享。关闭“共享”的游戏的数据只保存在这台 Mac 上。"
+            "value" : "评分是可选的。仅上传已开启共享的游戏的会话和评分。"
           }
         }
       }
@@ -5364,6 +5526,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在回收磁盘空间…"
+          }
+        }
+      }
+    },
+    "Recommendations aren't fetched automatically. Get Recommendation and Retry send the game's Steam App ID and this Mac's RAM, GPU core count, and performance core count to the statistics service, even with sharing off." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рекомендации не запрашиваются автоматически. Кнопки «Получить рекомендацию» и «Повторить попытку» отправляют в сервис статистики Steam App ID игры, объём ОЗУ, число ядер GPU и число производительных ядер этого Mac, даже если отправка статистики выключена."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不会自动请求推荐。点击“获取推荐”或“重试”时，即使未开启共享，启动器也会将游戏的 Steam App ID 以及本机的内存大小、GPU 核心数和性能核心数发送给统计服务。"
           }
         }
       }
@@ -6435,6 +6613,102 @@
         }
       }
     },
+    "Shrink Disk" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшить диск"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小磁盘"
+          }
+        }
+      }
+    },
+    "Shrink Disk…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшить диск…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小磁盘…"
+          }
+        }
+      }
+    },
+    "Shrink SteamOS Disk" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшить диск SteamOS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小 SteamOS 磁盘"
+          }
+        }
+      }
+    },
+    "Shrink and Restart" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшить и перезапустить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小并重启"
+          }
+        }
+      }
+    },
+    "Shrink boot queued" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка для уменьшения поставлена в очередь"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小启动已排队"
+          }
+        }
+      }
+    },
+    "Shrinking SteamOS home…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшение раздела home SteamOS…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在缩小 SteamOS 的 home…"
+          }
+        }
+      }
+    },
     "Shut Down SteamOS" : {
       "localizations" : {
         "ru" : {
@@ -6629,6 +6903,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启动 SteamOS 以完成 home 分区和文件系统的扩容。"
+          }
+        }
+      }
+    },
+    "Start SteamOS. It will shrink the filesystem in a one-shot boot and power off, then the launcher finishes the partition table. If anything interrupts it, the next start continues." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустите SteamOS. Она сожмёт файловую систему при одноразовой загрузке и выключится, затем лаунчер завершит работу с таблицей разделов. Если что-то прервёт процесс, следующий запуск продолжит его."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请启动 SteamOS。它会在一次性启动中缩小文件系统并关机，然后启动器完成分区表。如果中途被打断，下次启动会继续。"
           }
         }
       }
@@ -7040,6 +7330,22 @@
         }
       }
     },
+    "SteamOS disk could not be shrunk" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось уменьшить диск SteamOS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法缩小 SteamOS 磁盘"
+          }
+        }
+      }
+    },
     "SteamOS disk enlarged" : {
       "localizations" : {
         "ru" : {
@@ -7052,6 +7358,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SteamOS 磁盘已扩展"
+          }
+        }
+      }
+    },
+    "SteamOS disk shrunk" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диск SteamOS уменьшен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS 磁盘已缩小"
           }
         }
       }
@@ -7233,6 +7555,22 @@
         }
       }
     },
+    "SteamOS must be stopped. A one-shot boot shrinks the filesystem when needed, then the image is truncated." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS должна быть остановлена. При необходимости одноразовая загрузка сожмёт файловую систему, затем образ будет усечён."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS 必须处于停止状态。必要时一次性启动会先缩小文件系统，然后截断映像。"
+          }
+        }
+      }
+    },
     "SteamOS must be stopped. The partition and filesystem grow on its next boot." : {
       "localizations" : {
         "ru" : {
@@ -7249,18 +7587,18 @@
         }
       }
     },
-    "SteamOS raw GPT disk, used in place (never copied). If Steam reports not enough space, Grow Disk… adds room for games without recreating it. After uninstalling games, Reclaim Disk Space… can reduce the image's allocated size only on APFS (capacity stays the same). Clones and snapshots may retain space on the Mac. Free space on the Mac does not automatically increase SteamOS's capacity." : {
+    "SteamOS raw GPT disk, used in place (never copied). If Steam reports not enough space, Grow Disk… adds room for games without recreating it. Shrink Disk… lowers home capacity when used space fits (one-shot boot to shrink ext4, then GPT/truncate). After uninstalling games, Reclaim Disk Space… can reduce the image's allocated size only on APFS (capacity stays the same). Clones and snapshots may retain space on the Mac. Free space on the Mac does not automatically increase SteamOS's capacity." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Диск SteamOS (raw GPT), используется на месте, без копирования. Если Steam пишет, что не хватает места, «Увеличить диск…» добавит место для игр без пересоздания диска. После удаления игр «Освободить место на диске…» может уменьшить выделенный размер образа, но только на APFS (ёмкость не меняется). Клоны и снимки могут удерживать место на Mac. Свободное место на Mac само по себе не увеличивает ёмкость SteamOS."
+            "value" : "Диск SteamOS (raw GPT), используется на месте, без копирования. Если Steam пишет, что не хватает места, «Увеличить диск…» добавит место для игр без пересоздания диска. «Уменьшить диск…» снижает ёмкость home, если занятое место помещается (одноразовая загрузка сжимает ext4, затем перезаписывается GPT и образ усекается). После удаления игр «Освободить место на диске…» может уменьшить выделенный размер образа, но только на APFS (ёмкость не меняется). Клоны и снимки могут удерживать место на Mac. Свободное место на Mac само по себе не увеличивает ёмкость SteamOS."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SteamOS 原始 GPT 磁盘，原地使用（不会复制）。如果 Steam 提示空间不足，“扩展磁盘…”可在不重建的情况下为游戏增加空间。卸载游戏后，“回收磁盘空间…”仅在 APFS 上可以减小映像的已分配大小（容量不变）。克隆和快照可能仍在 Mac 上占用空间。Mac 上的可用空间不会自动增加 SteamOS 的容量。"
+            "value" : "SteamOS 原始 GPT 磁盘，原地使用（不会复制）。如果 Steam 提示空间不足，“扩展磁盘…”可在不重建的情况下为游戏增加空间。已用空间能放下时，“缩小磁盘…”可降低 home 容量（一次性启动缩小 ext4，然后重写 GPT 并截断映像）。卸载游戏后，“回收磁盘空间…”仅在 APFS 上可以减小映像的已分配大小（容量不变）。克隆和快照可能仍在 Mac 上占用空间。Mac 上的可用空间不会自动增加 SteamOS 的容量。"
           }
         }
       }
@@ -7346,6 +7684,22 @@
         }
       }
     },
+    "SteamOS was not started because home still needs repair. The shrink journal was kept for recovery on the next launch." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS не запущена: файловая система home всё ещё требует восстановления. Журнал уменьшения сохранён для восстановления при следующем запуске."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS 未启动，因为 home 仍需修复。已保留缩小日志，以便在下次启动时恢复。"
+          }
+        }
+      }
+    },
     "SteamOS will shut down normally, the image will be enlarged while it is stopped, then restart." : {
       "localizations" : {
         "ru" : {
@@ -7358,6 +7712,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SteamOS 会正常关机，在停止期间扩展映像，然后重新启动。"
+          }
+        }
+      }
+    },
+    "SteamOS will shut down, run a one-shot boot to shrink the filesystem if needed, then truncate the image and restart." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS выключится, при необходимости выполнит одноразовую загрузку для сжатия файловой системы, затем образ будет усечён, и она перезапустится."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SteamOS 将关机，必要时通过一次性启动缩小文件系统，然后截断映像并重启。"
           }
         }
       }
@@ -7775,6 +8145,22 @@
         }
       }
     },
+    "The disk's first partition overlaps the sectors Shrink Disk needs for its recovery journal." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первый раздел диска занимает секторы, нужные для журнала восстановления операции уменьшения."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘的第一个分区与缩小操作用于保存恢复日志的扇区重叠。"
+          }
+        }
+      }
+    },
     "The drive disconnected or reported an I/O error. Check its connection and run Disk Utility First Aid, then try again; use another drive if the error continues." : {
       "localizations" : {
         "ru" : {
@@ -8011,6 +8397,22 @@
         }
       }
     },
+    "The shrink boot finished without fitting the filesystem to the chosen size. Check the log, free space inside SteamOS, or try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка для уменьшения завершилась, но файловая система не вошла в выбранный размер. Проверьте журнал, освободите место внутри SteamOS или повторите попытку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小启动已结束，但文件系统没有缩到所选大小。请查看日志、释放 SteamOS 内部空间，或重试。"
+          }
+        }
+      }
+    },
     "The statistics service is not reachable. Sessions waiting to be sent: %lld." : {
       "localizations" : {
         "ru" : {
@@ -8235,18 +8637,18 @@
         }
       }
     },
-    "Turn on Share game statistics above to send anything" : {
+    "Turn on Share game statistics above to upload sessions and ratings" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чтобы что-то отправлялось, включите «Делиться статистикой игр» выше"
+            "value" : "Чтобы отправлять сеансы и оценки, включите «Делиться статистикой игр» выше"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需先开启上方的“共享游戏统计”才会发送"
+            "value" : "开启上方的“共享游戏统计”才能上传会话和评分"
           }
         }
       }
@@ -8700,7 +9102,25 @@
         }
       }
     },
-    "W" : {},
+    "W" : {
+
+    },
+    "Wait until the disk shrink is finished." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дождитесь окончания уменьшения диска."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请等待磁盘缩小完成。"
+          }
+        }
+      }
+    },
     "Waiting for SteamOS to draw…" : {
       "localizations" : {
         "ru" : {
@@ -8955,6 +9375,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你对游戏的评分（如果你在“设置 > 游戏”中设置了）。"
+          }
+        }
+      }
+    },
+    "an earlier Shrink Disk is unfinished; start SteamOS to finish it first" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "предыдущее уменьшение диска не завершено; сначала запустите SteamOS, чтобы завершить его"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "之前的缩小磁盘尚未完成；请先启动 SteamOS 完成它"
           }
         }
       }
@@ -9275,6 +9711,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "home 分区容量必须为 8 至 4096 GiB"
+          }
+        }
+      }
+    },
+    "home uses about %@ GiB; free space inside SteamOS or pick a larger size" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "home занимает около %@ GiB; освободите место внутри SteamOS или выберите размер больше"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "home 已使用约 %@ GiB；请释放 SteamOS 内部空间或选择更大的大小"
           }
         }
       }
@@ -9730,6 +10182,22 @@
         }
       }
     },
+    "the disk selected for shrink is no longer the next boot's writable disk" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "диск, выбранный для уменьшения, больше не является записываемым диском следующей загрузки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为缩小选定的磁盘已不是下次启动的可写磁盘"
+          }
+        }
+      }
+    },
     "the new home size must be larger than its current %@ GiB (disks cannot be shrunk)" : {
       "localizations" : {
         "ru" : {
@@ -9742,6 +10210,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新的 home 分区容量必须大于当前的 %@ GiB（磁盘无法缩小）"
+          }
+        }
+      }
+    },
+    "the new home size must be smaller than its current %@ GiB (use Grow Disk to enlarge)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "новый размер home должен быть меньше текущих %@ GiB (чтобы увеличить, используйте «Увеличить диск»)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的 home 大小必须小于当前的 %@ GiB（要扩大请使用“扩展磁盘”）"
           }
         }
       }
